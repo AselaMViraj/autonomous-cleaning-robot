@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  planning-tests:
+    # The planning code is pure Python: tested against a ray-cast model of the apartment,
+    # no ROS or Gazebo needed.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install dependencies
+        run: pip install "numpy<2" scipy pyyaml pillow pytest xacro
+      - name: Run tests
+        working-directory: src/cleaning_robot_showcase
+        run: python -m pytest -q test

@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!-- Robot enclosure (meshes from tools/gen_enclosure.py): lower body with an open lidar band at the
+     front, tower cover, front bumper strip. Collision boxes match the outline so Gazebo contacts and
+     the Nav2 footprint agree. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <material name="shell_white"><color rgba="0.93 0.94 0.95 1"/></material>
+    <material name="bumper_grey"><color rgba="0.22 0.24 0.27 1"/></material>
+
+    <xacro:macro name="shell_part" params="name mesh material mass *collision">
+        <joint name="${name}_joint" type="fixed">
+            <parent link="chassis"/>
+            <child link="${name}"/>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </joint>
+        <link name="${name}">
+            <visual>
+                <geometry><mesh filename="package://cleaning_robot_description/meshes/${mesh}"/></geometry>
+                <material name="${material}"/>
+            </visual>
+            <xacro:insert_block name="collision"/>
+            <inertial>
+                <origin xyz="0 0 0.1"/>
+                <mass value="${mass}"/>
+                <inertia ixx="0.02" ixy="0" ixz="0" iyy="0.02" iyz="0" izz="0.02"/>
+            </inertial>
+        </link>
+    </xacro:macro>
+
+    <xacro:shell_part name="enclosure_body" mesh="enclosure_body.stl" material="shell_white" mass="1.5">
+        <collision>
+            <origin xyz="0.045 0 0.0995"/>
+            <geometry><box size="0.75 0.73 0.331"/></geometry>
+        </collision>
+    </xacro:shell_part>
+    <xacro:shell_part name="enclosure_tower" mesh="enclosure_tower.stl" material="shell_white" mass="0.8">
+        <collision>
+            <origin xyz="-0.115 0 0.62"/>
+            <geometry><box size="0.43 0.30 0.71"/></geometry>
+        </collision>
+    </xacro:shell_part>
+    <xacro:shell_part name="enclosure_bumper" mesh="enclosure_bumper.stl" material="bumper_grey" mass="0.2">
+        <collision>
+            <origin xyz="0.40 0 -0.023"/>
+            <geometry><box size="0.05 0.60 0.086"/></geometry>
+        </collision>
+    </xacro:shell_part>
+
+    <gazebo reference="enclosure_body"><material>Gazebo/White</material></gazebo>
+    <gazebo reference="enclosure_tower"><material>Gazebo/White</material></gazebo>
+    <gazebo reference="enclosure_bumper"><material>Gazebo/DarkGrey</material></gazebo>
+</robot>

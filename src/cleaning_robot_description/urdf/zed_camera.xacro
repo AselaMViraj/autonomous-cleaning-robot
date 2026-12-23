@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!-- ZED 2i stereo depth camera on top of the tower, looking forward and 30 deg down, so it sees
+     table tops (0.4-1.0 m) in front of the robot. Used to find surfaces to wipe while mapping.
+     Simulated as an RGB-D camera with the ZED 2i's field of view (110 x 70 deg) and depth range;
+     Gazebo publishes zed/points (PointCloud2 after the bridge), zed/image, zed/depth_image. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <joint name="zed_joint" type="fixed">
+        <parent link="chassis"/>
+        <child link="zed_camera_link"/>
+        <!-- tower cover top is at z 0.975, front face at x 0.10 -->
+        <origin xyz="0.07 0 1.0" rpy="0 0.5236 0"/>
+    </joint>
+
+    <link name="zed_camera_link">
+        <visual>
+            <geometry><box size="0.033 0.175 0.030"/></geometry>
+            <material name="zed_grey"><color rgba="0.12 0.12 0.14 1"/></material>
+        </visual>
+        <inertial>
+            <mass value="0.166"/>
+            <inertia ixx="0.0004" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0004"/>
+        </inertial>
+    </link>
+
+    <gazebo reference="zed_camera_link">
+        <sensor name="zed" type="rgbd_camera">
+            <always_on>true</always_on>
+            <update_rate>${2 if str(cleanbot_lite) == '1' else 5}</update_rate>
+            <visualize>false</visualize>
+            <topic>zed</topic>
+            <ignition_frame_id>zed_camera_link</ignition_frame_id>
+            <camera>
+                <horizontal_fov>1.92</horizontal_fov>
+                <image><width>${240 if str(cleanbot_lite) == '1' else 480}</width><height>${135 if str(cleanbot_lite) == '1' else 270}</height><format>R8G8B8</format></image>
+                <clip><near>0.3</near><far>8.0</far></clip>
+                <depth_camera><clip><near>0.3</near><far>8.0</far></clip></depth_camera>
+                <noise><type>gaussian</type><mean>0</mean><stddev>0.005</stddev></noise>
+            </camera>
+        </sensor>
+    </gazebo>
+</robot>

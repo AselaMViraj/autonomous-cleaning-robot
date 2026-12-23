@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!-- Gazebo (Ignition Fortress) control of the lift + PiPER arm + gripper through ros2_control.
+     The wheels stay on the DiffDrive plugin in ignition_control.xacro. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <ros2_control name="ArmSim" type="system">
+        <hardware>
+            <plugin>ign_ros2_control/IgnitionSystem</plugin>
+        </hardware>
+        <xacro:macro name="pos_joint" params="name init">
+            <joint name="${name}">
+                <command_interface name="position"/>
+                <state_interface name="position"><param name="initial_value">${init}</param></state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+        </xacro:macro>
+        <xacro:pos_joint name="arm_mount_joint" init="0.05"/>
+        <!-- start folded like the real robot, gripper pointing forward and down (cleaning_robot_showcase/config/arm_poses.yaml "stow") -->
+        <xacro:pos_joint name="joint1" init="0.0"/>
+        <xacro:pos_joint name="joint2" init="1.2"/>
+        <xacro:pos_joint name="joint3" init="-0.02"/>
+        <xacro:pos_joint name="joint4" init="0.0"/>
+        <xacro:pos_joint name="joint5" init="-0.39"/>
+        <xacro:pos_joint name="joint6" init="0.0"/>
+        <xacro:pos_joint name="joint7" init="0.03"/>
+        <xacro:pos_joint name="joint8" init="-0.03"/>
+    </ros2_control>
+
+    <gazebo>
+        <plugin filename="libign_ros2_control-system.so" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+            <parameters>$(find cleaning_robot_description)/config/arm_controllers.yaml</parameters>
+        </plugin>
+    </gazebo>
+</robot>

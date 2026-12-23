@@ -1,0 +1,27 @@
+# Everything the simulation showcase needs on Ubuntu 22.04 (x86_64 or arm64 / Jetson JetPack 6).
+# One package per line; used by install_native.sh and docker/Dockerfile.
+ros-humble-ros-base
+ros-humble-rviz2
+ros-dev-tools
+ros-humble-xacro
+ros-humble-robot-state-publisher
+ros-humble-joint-state-publisher-gui
+ros-humble-ros-gz
+ros-humble-ign-ros2-control
+ros-humble-ros2-control
+ros-humble-controller-manager
+ros-humble-joint-state-broadcaster
+ros-humble-joint-trajectory-controller
+ros-humble-navigation2
+ros-humble-nav2-bringup
+ros-humble-nav2-simple-commander
+ros-humble-slam-toolbox
+ros-humble-rosbridge-server
+ros-humble-tf2-ros
+ros-humble-tf2-geometry-msgs
+ros-humble-teleop-twist-keyboard
+python3-numpy
+python3-scipy
+python3-yaml
+python3-pytest
+mesa-utils

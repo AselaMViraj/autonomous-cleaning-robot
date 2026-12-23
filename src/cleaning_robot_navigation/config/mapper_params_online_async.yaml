@@ -1,0 +1,77 @@
+slam_toolbox:
+  ros__parameters:
+
+    # Plugin params
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: Huber
+
+    # ROS Parameters
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    # use_sim_time is injected by the launch file (false for real robot, true for sim)
+    mode: mapping #when you want to localize the robot
+
+    # if you'd like to immediately start continuing a map at a given pose
+    # or at the dock, but they are mutually exclusive, if pose is given
+    # will use pose
+    # map_file_name: /home/idea8/Desktop/rover_ws/maps/my_map
+    map_start_pose: [0.0, 0.0, 0.0]
+    # map_start_at_dock: true
+
+    debug_logging: false
+    throttle_scans: 1
+    transform_publish_period: 0.02 #if 0 never publishes odometry
+    map_update_interval: 1.0
+    resolution: 0.05
+    max_laser_range: 12.0
+    min_laser_range: 0.2  # Match actual RPLidar minimum range (was 0.05, lidar can't detect below 0.2m)
+    max_range: 12.0
+    min_range: 0.05
+    minimum_time_interval: 0.1  # Process scans every 100ms (was 0.5s)
+    transform_timeout: 5.0
+    tf_buffer_duration: 30.
+    stack_size_to_use: 40000000 #// program needs a larger stack size to serialize large maps
+    enable_interactive_mode: true
+
+    # General Parameters
+    use_scan_matching: true
+    use_scan_barycenter: true
+    minimum_travel_distance: 0.05  # Update map every 5cm (was 0.5m - far too large for slow robot)
+    minimum_travel_heading: 0.1    # Update map every ~6° rotation (was 0.5 rad=28° - too coarse)
+    scan_buffer_size: 100                        # More scan history for loop closure
+    scan_buffer_maximum_scan_distance: 20.0
+    link_match_minimum_response_fine: 0.05         # Was 0.1 — accept more matches with limited 170° FOV
+    link_scan_maximum_distance: 2.0               # Was 1.5 — allow matching across slightly larger gaps
+    loop_search_maximum_distance: 8.0             # Was 3.0 — search for loops across entire room
+    do_loop_closing: true
+    loop_match_minimum_chain_size: 3
+    loop_match_maximum_variance_coarse: 3.0
+    loop_match_minimum_response_coarse: 0.2        # Was 0.35 — easier entry for loop closure candidates
+    loop_match_minimum_response_fine: 0.45
+
+    # Correlation Parameters - Correlation Parameters
+    correlation_search_space_dimension: 2.0
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.1 
+
+    # Correlation Parameters - Loop Closure Parameters
+    loop_search_space_dimension: 12.0             # Was 8.0 — wider loop search for room-scale mapping
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+
+    # Scan Matcher Parameters
+    distance_variance_penalty: 0.5               # Was 0.9 — more flexible distance matching
+    angle_variance_penalty: 0.9                   # Was 1.5 — less harsh on angular error from drift
+
+    fine_search_angle_offset: 0.00349     
+    coarse_search_angle_offset: 0.349   
+    coarse_angle_resolution: 0.0349        
+    minimum_angle_penalty: 0.9
+    minimum_distance_penalty: 0.9
+    use_response_expansion: true

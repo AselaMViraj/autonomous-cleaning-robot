@@ -1,0 +1,135 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Splitter Ratio: 0.5
+    Tree Height: 500
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Color Scheme: map
+      Alpha: 1
+      Draw Behind: true
+    - Class: rviz_default_plugins/Map
+      Name: Cleaned floor
+      Enabled: true
+      Topic:
+        Value: /cleaning/covered
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Color Scheme: costmap
+      Alpha: 0.55
+      Draw Behind: false
+    - Class: rviz_default_plugins/Map
+      Name: Global costmap
+      Enabled: false
+      Topic:
+        Value: /global_costmap/costmap
+      Color Scheme: costmap
+      Alpha: 0.3
+    - Class: rviz_default_plugins/Marker
+      Name: Planned lanes
+      Enabled: true
+      Topic:
+        Value: /cleaning/lanes
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Tables (camera)
+      Enabled: true
+      Topic:
+        Value: /cleaning/surface_markers
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Marker
+      Name: Wiped table tops
+      Enabled: true
+      Topic:
+        Value: /cleaning/table_wiped
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/PointCloud2
+      Name: ZED points
+      Enabled: false
+      Topic:
+        Value: /zed/points
+        Reliability Policy: Best Effort
+      Size (m): 0.02
+      Style: Points
+      Color Transformer: AxisColor
+      Axis: Z
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Dirt
+      Enabled: true
+      Topic:
+        Value: /cleaning/dirt_markers
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Marker
+      Name: Status
+      Enabled: true
+      Topic:
+        Value: /cleaning/status
+    - Class: rviz_default_plugins/Path
+      Name: Nav2 path
+      Enabled: true
+      Topic:
+        Value: /plan
+      Color: 25; 120; 255
+      Line Style: Billboards
+      Line Width: 0.03
+    - Class: rviz_default_plugins/RobotModel
+      Name: Robot
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/LaserScan
+      Name: Lidar
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+      Color Transformer: FlatColor
+      Color: 255; 40; 40
+      Size (m): 0.04
+      Style: Flat Squares
+    - Class: rviz_default_plugins/Polygon
+      Name: Footprint
+      Enabled: true
+      Topic:
+        Value: /local_costmap/published_footprint
+      Color: 0; 200; 120
+  Global Options:
+    Fixed Frame: map
+    Background Color: 38; 40; 44
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 13
+      Pitch: 1.05
+      Yaw: 4.4
+      Focal Point:
+        X: 1.0
+        Y: 0.0
+        Z: 0.0
+Window Geometry:
+  Height: 1000
+  Width: 1600

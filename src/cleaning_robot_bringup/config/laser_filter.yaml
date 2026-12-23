@@ -1,0 +1,26 @@
+scan_filter:
+  ros__parameters:
+    filter1:
+      name: remove_rear_half
+      type: laser_filters/LaserScanBoxFilter
+      params:
+        box_frame: base_link
+        # Remove entire rear half-plane (enclosure blocks this anyway)
+        min_x: -10.0
+        max_x:  0.0
+        min_y: -10.0
+        max_y:  10.0
+        min_z: -1.0
+        max_z:  2.0
+        invert: false
+    filter2:
+      name: remove_arm_self_reflections
+      type: laser_filters/LaserScanRangeFilter
+      params:
+        # Arm/chassis self-reflections are always very close range (< 0.35m)
+        # Real walls and obstacles are further away
+        # This removes short-range phantom readings WITHOUT creating a blind zone
+        lower_threshold: 0.35   # Filter readings closer than 35cm (arm/chassis)
+        upper_threshold: 25.0   # Keep everything up to max lidar range
+        lower_replacement_value: .inf   # Treat filtered readings as "no return"
+        upper_replacement_value: .inf

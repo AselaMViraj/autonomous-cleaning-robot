@@ -1,0 +1,21 @@
+# colcon
+build/
+install/
+log/
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+# editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+# recordings and video work files
+*.webm
+tools/showcase_video/work/
+tools/showcase_video/showcase_*.mp4
+tools/showcase_video/showcase_*.gif
+# maps saved by runs
+showcase_map.*

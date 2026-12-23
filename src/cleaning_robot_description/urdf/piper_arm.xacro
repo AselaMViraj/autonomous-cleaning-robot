@@ -1,0 +1,167 @@
+<?xml version="1.0"?>
+<!--
+  AgileX PiPER 6-DoF arm + parallel gripper, as a reusable macro.
+  Kinematics, inertias and meshes are taken from agilexrobotics/piper_ros (MIT).
+  Joint names are kept as joint1..joint8 so the real piper_ros driver and the
+  simulation use identical names. joint8 (second finger) is commanded on its own
+  in simulation instead of as a mimic joint. Only the arm root link is renamed to
+  "arm_base_link" so it does not clash with the mobile base's base_link.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="piper_mesh" value="package://cleaning_robot_description/meshes/piper"/>
+
+  <xacro:macro name="piper_link" params="name mesh mass *origin_inertia ixx ixy ixz iyy iyz izz color:='0.79 0.82 0.93 1'">
+    <link name="${name}">
+      <inertial>
+        <xacro:insert_block name="origin_inertia"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${ixx}" ixy="${ixy}" ixz="${ixz}" iyy="${iyy}" iyz="${iyz}" izz="${izz}"/>
+      </inertial>
+      <visual>
+        <geometry><mesh filename="${piper_mesh}/${mesh}.STL"/></geometry>
+        <material name="piper_${name}"><color rgba="${color}"/></material>
+      </visual>
+      <collision>
+        <geometry><mesh filename="${piper_mesh}/collision/${mesh}.stl"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="piper_arm" params="parent *origin">
+
+    <joint name="piper_mount_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="arm_base_link"/>
+      <xacro:insert_block name="origin"/>
+    </joint>
+
+    <xacro:piper_link name="arm_base_link" mesh="base_link" mass="1.02"
+        ixx="0.00267433" ixy="-0.00000073" ixz="-0.00017389" iyy="0.00282612" iyz="0.0000004" izz="0.00089624">
+      <origin xyz="-0.00473641164191482 2.56829134630247E-05 0.041451518036016"/>
+    </xacro:piper_link>
+    <xacro:piper_link name="link1" mesh="link1" mass="0.71"
+        ixx="0.00050027" ixy="0.00000078" ixz="0.00000626" iyy="0.00040879" iyz="0.00000462" izz="0.00045802">
+      <origin xyz="0.00032 -0.00041 -0.00348"/>
+    </xacro:piper_link>
+    <xacro:piper_link name="link2" mesh="link2" mass="1.16"
+        ixx="0.00111915" ixy="0.00182916" ixz="0.00019233" iyy="0.06763251" iyz="0.00000767" izz="0.067559">
+      <origin xyz="0.21852 -0.00861 0.00126"/>
+    </xacro:piper_link>
+    <xacro:piper_link name="link3" mesh="link3" mass="0.5"
+        ixx="0.01347608" ixy="0.00161034" ixz="0.00000066" iyy="0.00046377" iyz="0.00000162" izz="0.01363321">
+      <origin xyz="-0.01999 -0.14808 -0.00053"/>
+    </xacro:piper_link>
+    <xacro:piper_link name="link4" mesh="link4" mass="0.38"
+        ixx="0.00017844" ixy="0.00000062" ixz="0.00000067" iyy="0.00018914" iyz="0.00000408" izz="0.00014613">
+      <origin xyz="0.00013 -0.00076 -0.00394"/>
+    </xacro:piper_link>
+    <xacro:piper_link name="link5" mesh="link5" mass="0.383"
+        ixx="0.00172318" ixy="0.00000259" ixz="0.00000010" iyy="0.00017936" iyz="0.00000990" izz="0.00171172">
+      <origin xyz="0.00018 -0.06104 -0.00227"/>
+    </xacro:piper_link>
+    <!-- upstream gives link6 7 g with large inertia; use a physically consistent flange value -->
+    <xacro:piper_link name="link6" mesh="link6" mass="0.05" color="0.9 0.92 0.93 1"
+        ixx="0.00002" ixy="0" ixz="0" iyy="0.00002" iyz="0" izz="0.00002">
+      <origin xyz="0 0 -0.002"/>
+    </xacro:piper_link>
+    <xacro:piper_link name="gripper_base" mesh="gripper_base" mass="0.45"
+        ixx="0.00092934" ixy="0.00000034" ixz="-0.00000738" iyy="0.00071447" iyz="0.00000005" izz="0.00039442">
+      <origin xyz="-0.000183807162235591 8.05033155577911E-05 0.0321436689908876"/>
+    </xacro:piper_link>
+    <xacro:piper_link name="link7" mesh="link7" mass="0.025" color="0.9 0.5 0.1 1"
+        ixx="0.00007371" ixy="-0.00000113" ixz="0.00000021" iyy="0.00000781" iyz="-0.00001372" izz="0.0000747">
+      <origin xyz="0.00065123185041968 -0.0491929869131989 0.00972258769184025"/>
+    </xacro:piper_link>
+    <xacro:piper_link name="link8" mesh="link8" mass="0.025" color="0.9 0.5 0.1 1"
+        ixx="0.00007371" ixy="-0.00000113" ixz="0.00000021" iyy="0.00000781" iyz="-0.00001372" izz="0.0000747">
+      <origin xyz="0.000651231850419722 -0.0491929869131991 0.00972258769184024"/>
+    </xacro:piper_link>
+
+    <joint name="joint1" type="revolute">
+      <origin xyz="0 0 0.123" rpy="0 0 0"/>
+      <parent link="arm_base_link"/><child link="link1"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-2.618" upper="2.618" effort="100" velocity="5"/>
+      <dynamics damping="0.5" friction="0.1"/>
+    </joint>
+    <joint name="joint2" type="revolute">
+      <origin xyz="0 0 0" rpy="1.5708 -0.1359 -3.1416"/>
+      <parent link="link1"/><child link="link2"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="0" upper="3.14" effort="100" velocity="5"/>
+      <dynamics damping="0.5" friction="0.1"/>
+    </joint>
+    <joint name="joint3" type="revolute">
+      <origin xyz="0.28503 0 0" rpy="0 0 -1.7939"/>
+      <parent link="link2"/><child link="link3"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-2.967" upper="0" effort="100" velocity="5"/>
+      <dynamics damping="0.5" friction="0.1"/>
+    </joint>
+    <joint name="joint4" type="revolute">
+      <origin xyz="-0.021984 -0.25075 0" rpy="1.5708 0 0"/>
+      <parent link="link3"/><child link="link4"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-1.745" upper="1.745" effort="100" velocity="5"/>
+      <dynamics damping="0.2" friction="0.05"/>
+    </joint>
+    <joint name="joint5" type="revolute">
+      <origin xyz="0 0 0" rpy="-1.5708 0 0"/>
+      <parent link="link4"/><child link="link5"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-1.22" upper="1.22" effort="100" velocity="5"/>
+      <dynamics damping="0.2" friction="0.05"/>
+    </joint>
+    <joint name="joint6" type="revolute">
+      <origin xyz="8.8259E-05 -0.091 0" rpy="1.5708 0 0"/>
+      <parent link="link5"/><child link="link6"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-2.0944" upper="2.0944" effort="100" velocity="3"/>
+      <dynamics damping="0.1" friction="0.05"/>
+    </joint>
+    <joint name="joint6_to_gripper_base" type="fixed">
+      <parent link="link6"/><child link="gripper_base"/>
+    </joint>
+    <joint name="joint7" type="prismatic">
+      <origin xyz="0 0 0.1358" rpy="1.5708 0 0"/>
+      <parent link="gripper_base"/><child link="link7"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="0" upper="0.035" effort="20" velocity="1"/>
+      <dynamics damping="5.0" friction="0.5"/>
+    </joint>
+    <joint name="joint8" type="prismatic">
+      <origin xyz="0 0 0.1358" rpy="1.5708 0 -3.1416"/>
+      <parent link="gripper_base"/><child link="link8"/>
+      <axis xyz="0 0 -1"/>
+      <limit lower="-0.035" upper="0" effort="20" velocity="1"/>
+      <dynamics damping="5.0" friction="0.5"/>
+    </joint>
+
+    <!-- Tool centre point: midway along the finger pads, on the gripper axis -->
+    <link name="tcp_link"/>
+    <joint name="tcp_joint" type="fixed">
+      <parent link="gripper_base"/><child link="tcp_link"/>
+      <origin xyz="0 0 0.125" rpy="0 0 0"/>
+    </joint>
+
+
+    <!-- Showcase tool: a sponge held between the fingers (visual only, so wiping never fights the physics) -->
+    <link name="sponge_link">
+      <visual>
+        <geometry><box size="0.09 0.06 0.04"/></geometry>
+        <material name="sponge_yellow"><color rgba="0.98 0.80 0.20 1"/></material>
+      </visual>
+      <visual>
+        <origin xyz="0 0 0.026"/>
+        <geometry><box size="0.09 0.06 0.012"/></geometry>
+        <material name="sponge_green"><color rgba="0.15 0.55 0.30 1"/></material>
+      </visual>
+      <inertial><mass value="0.02"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+    </link>
+    <joint name="sponge_joint" type="fixed">
+      <parent link="tcp_link"/><child link="sponge_link"/>
+      <origin xyz="0 0 0.0" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+</robot>
