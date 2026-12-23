@@ -11,7 +11,9 @@ pre-programmed paths. It is built with ROS 2 Humble and Gazebo Fortress, and run
 ![Gazebo Fortress](https://img.shields.io/badge/Gazebo-Fortress-F58113)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-> **Video:** the full run (4 hours of simulation) condensed to 2 minutes: *link to be added*
+> **Video:** the full run condensed to 2 minutes:https://github.com/user-attachments/assets/cc1df90b-8556-405a-98e1-7964994b1bdf
+
+
 
 ---
 
