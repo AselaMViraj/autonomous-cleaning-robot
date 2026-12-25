@@ -4,14 +4,16 @@ A home-cleaning robot that **maps an unknown apartment by itself, finds every ta
 camera, wipes each table top with a 6-DoF arm, then covers the entire floor**, with no
 pre-programmed paths. It is built with ROS 2 Humble and Gazebo Fortress, and runs on a Jetson AGX Orin or an Ubuntu / WSL2 PC.
 
-![Floor coverage, time-lapse]([https://github.com/user-attachments/assets/3b1aacc9-ad7e-4cf4-8b8d-73487762c7ec](https://github.com/AselaMViraj/autonomous-cleaning-robot/blob/main/docs/media/preview.mp4))
+https://github.com/user-attachments/assets/3b1aacc9-ad7e-4cf4-8b8d-73487762c7ec
 
 [![CI](https://github.com/AselaMViraj/autonomous-cleaning-robot/actions/workflows/tests.yml/badge.svg)](https://github.com/AselaMViraj/autonomous-cleaning-robot/actions/workflows/tests.yml)
 ![ROS 2 Humble](https://img.shields.io/badge/ROS%202-Humble-22314E)
 ![Gazebo Fortress](https://img.shields.io/badge/Gazebo-Fortress-F58113)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-> **Video:** the full run condensed to 2 minutes:https://github.com/user-attachments/assets/cc1df90b-8556-405a-98e1-7964994b1bdf
+> **Video:** the full run condensed to 2 minutes:
+
+https://github.com/user-attachments/assets/cc1df90b-8556-405a-98e1-7964994b1bdf
 
 
 
